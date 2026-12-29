@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BatchBolo · Voice-to-stock</title>
+<style>
+:root{--ink:#19372b;--muted:#56665d;--green:#16624a;--deep:#104b38;--pale:#e8f1e8;--paper:#fafaf5;--line:#dce4d9;--amber:#aa6416;--red:#a52b29;--white:#fff}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper)}button,input,select,textarea{font:inherit}button,a.button{cursor:pointer;border:1px solid transparent;border-radius:13px;padding:12px 16px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e4a745;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}button.primary{background:var(--green);color:white}button.secondary,a.button{background:white;color:var(--deep);border-color:#a9c1ad}button.tertiary{background:#edf3ed;color:var(--deep)}header{background:#123d2f;color:#fff;padding:18px 22px}.topbar{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;color:#123d2f;background:#e5c978;border-radius:13px;display:grid;place-items:center;font-size:25px;font-weight:900}.brand b{font-size:24px;letter-spacing:-.7px}.brand small{display:block;color:#cbdbd2;font-size:12px}.pill{border-radius:999px;padding:6px 12px;background:#285544;color:#e8f6e9;font-size:12px;letter-spacing:.2px;max-width:180px;text-align:center}.shell{max-width:1120px;margin:auto;padding:22px}.hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:10px 0 20px}.kicker{font-size:12px;color:var(--green);font-weight:800;letter-spacing:1.7px;text-transform:uppercase}h1{font-size:clamp(28px,4.5vw,45px);line-height:1.06;letter-spacing:-1.5px;margin:7px 0 9px}h2{font-size:21px;letter-spacing:-.4px;margin:0 0 10px}h3{font-size:16px;margin:0}p{margin:6px 0 12px;color:var(--muted)}.tabs{display:flex;gap:3px;background:#e8eee6;padding:4px;border-radius:13px;flex-shrink:0}.tabs button{background:transparent;color:var(--muted);min-height:40px;padding:8px 14px}.tabs button.active{background:white;color:var(--deep);box-shadow:0 1px 5px #1d40201c}.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}.grid>div{min-width:0}.card{padding:22px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 5px 18px #15351e05;margin-bottom:16px}.step{font-size:12px;font-weight:800;color:var(--green);letter-spacing:1px;margin-bottom:6px}.stages{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.stage{display:grid;justify-items:start;text-align:left;padding:12px;border:1px solid var(--line);background:#fbfdf9;color:var(--ink);min-height:75px;gap:0}.stage.active{background:#e2f1e6;border:2px solid var(--green);padding:11px}.stage .gu{font-size:17px;font-weight:700}.stage small{font-size:13px;font-weight:500;color:var(--muted)}.lbl{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:10px 0 6px}input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:46px;padding:11px 12px;border:1px solid #b8c7b9;border-radius:11px;background:#fff;color:var(--ink)}textarea{resize:vertical;min-height:70px}input[type=file]{padding:9px;font-size:13px}.recordbox{background:#eef5ed;border-radius:18px;padding:18px;text-align:center;margin:14px 0}.recordbig{width:100%;font-size:18px;min-height:62px}.recordbig:before{content:"●";font-size:22px;color:#f0c66b}#recordStatus{font-size:13px;margin-bottom:4px}audio{width:100%;max-width:100%;margin:10px 0}details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}summary{cursor:pointer;color:var(--green);font-weight:650}.flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1}.status{min-height:24px;font-size:14px;font-weight:650;color:var(--green);margin:8px 0 0}.error{color:var(--red)}.note{font-size:13px;color:var(--muted);line-height:1.4}.transcript{background:#f5f5ec;border-radius:12px;padding:13px;margin:8px 0;color:#3f593a;white-space:pre-wrap;overflow-wrap:anywhere}.source{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:12px;background:#e5f0e7;color:#225c3c;font-weight:700}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{min-width:0}.check{display:flex;align-items:flex-start;gap:10px;margin:16px 0}.check input{width:22px;height:22px;accent-color:var(--green);flex-shrink:0}.dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.metric{background:#f6f8f2;border:1px solid #e7ece1;border-radius:15px;padding:14px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:25px;letter-spacing:-1px}.metric small.unit{font-size:12px}.metric.yield{background:#e7f2dd}.batch{border:1px solid var(--line);border-radius:15px;padding:14px;margin:8px 0}.batchhead{display:flex;justify-content:space-between;gap:8px}.bar{overflow:hidden;height:8px;border-radius:5px;background:#ecefe7;margin:10px 0;display:flex}.bar .finished{background:#3e9264}.bar .waste{background:#c58b4d}.mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px;color:var(--muted)}.mini strong{display:block;color:var(--ink);font-size:14px}.tablebox{overflow-x:auto;width:100%}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;white-space:nowrap}th,td{padding:10px 7px;border-bottom:1px solid var(--line)}th{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}.empty{background:#f4f6f1;border-radius:12px;padding:18px;color:var(--muted);text-align:center;font-size:14px}.demo-banner{border:1px solid #e9d8aa;background:#fff6de;color:#815315;border-radius:12px;padding:10px 13px;margin:0 0 12px;font-size:13px}.footer{font-size:12px;color:var(--muted);text-align:center;margin:16px}.hr{height:1px;background:var(--line);margin:14px 0}button.full{width:100%}[hidden]{display:none!important}
+@media(max-width:780px){.shell{padding:14px}.grid{grid-template-columns:minmax(0,1fr);gap:0}.hero{align-items:flex-start;flex-direction:column}.topbar{gap:8px}.brand b{font-size:21px}.pill{font-size:10px;max-width:115px}.card{padding:18px;border-radius:17px}.tabs{width:100%}.tabs button{flex:1}.hero p{margin-bottom:0}.fields{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:340px){.fields{grid-template-columns:1fr}.card{padding:13px}.stages{grid-template-columns:1fr}.metric{padding:10px}.metric strong{font-size:21px}}
+</style></head>
+<body>
+<header><div class="topbar"><div class="brand"><div class="logo" aria-hidden="true">B</div><div><b>BatchBolo<span style="color:#e5c978">.</span></b><small>બોલો, તપાસો, નોંધો · Speak. Check. Save.</small></div></div><div class="pill" id="connection">Checking startup…</div></div></header>
+<main class="shell">
+<div class="hero"><div><div class="kicker">Voice-first factory operations</div><h1>From floor to ledger.</h1><p>Track freeze-dried fruit batches in the language workers already speak.</p></div><div class="tabs" role="group" aria-label="Ledger mode"><button class="active" id="liveMode" aria-pressed="true">Real ledger</button><button id="demoMode" aria-pressed="false">Practice demo</button></div></div>
+<div id="demoBanner" class="demo-banner" hidden><b>Practice mode:</b> synthetic entries stay separate from real records. No Sarvam calls for sample buttons.</div>
+<div class="grid">
+<div>
+<section class="card" aria-labelledby="captureTitle">
+<div class="step">01 · CAPTURE / નોંધ લો</div><h2 id="captureTitle">What happened?</h2><p>Choose a movement, then speak the batch and weight.</p>
+<div class="stages" role="group" aria-label="Movement type">
+<button class="stage active" data-stage="raw" aria-pressed="true"><span class="gu" lang="gu">કાચો માલ</span><small>Raw fruit received</small></button>
+<button class="stage" data-stage="chips" aria-pressed="false"><span class="gu" lang="gu">ચિપ્સ તૈયાર</span><small>Finished chips</small></button>
+<button class="stage" data-stage="powder" aria-pressed="false"><span class="gu" lang="gu">પાવડર તૈયાર</span><small>Finished powder</small></button>
+<button class="stage" data-stage="waste" aria-pressed="false"><span class="gu" lang="gu">કચરો</span><small>Waste / rejected</small></button>
+</div>
+<label class="lbl" for="language">Language / ભાષા</label><select id="language"><option value="gu-IN">ગુજરાતી · Gujarati</option><option value="hi-IN">हिन्दी · Hindi</option><option value="en-IN">English</option></select>
+<div class="recordbox" id="recordBox"><button id="record" class="primary recordbig" type="button">Record voice / બોલો</button><button id="stop" class="secondary full" type="button" disabled>Stop recording</button><p id="recordStatus" role="status">Record up to 15 seconds, then review the clip.</p><audio id="preview" controls hidden></audio><div id="example" class="note" lang="gu">“બેચ BB-101, કાચી કેરી 12.5 કિલો આવી.”</div></div>
+<button class="primary full" id="live">Transcribe with Sarvam</button>
+<p class="note" id="privacyNote">Audio is sent only when you tap Transcribe. Audio and transcripts are not saved in the ledger.</p>
+<div id="sampleBox" hidden><div class="transcript" id="sampleText" lang="gu">“બેચ BB-101, કાચી કેરી 12.5 કિલો આવી.”</div><button class="primary full" id="demo">Load synthetic sample (offline)</button></div>
+<details><summary>Upload a WAV or enter manually</summary><label class="lbl">Upload PCM WAV (up to 30 seconds)<input id="clip" type="file" accept=".wav,audio/wav"></label><label class="lbl" for="typed">Optional typed note</label><textarea id="typed" placeholder="BB-101, mango, 12.5 kg raw"></textarea><button class="secondary full" id="manual">Enter without microphone</button></details>
+<p id="status" class="status" role="status"></p>
+</section>
+<section class="card" id="review" hidden>
+<div class="step">02 · REVIEW / તપાસો</div><h2>Check before saving</h2><span id="source" class="source"></span><div class="transcript" id="transcript"></div><p class="note" id="extractionHint">Suggestions can be wrong. Correct any missing or incorrect value.</p>
+<form id="form">
+<div class="fields"><label><span class="lbl">Batch code</span><input name="batch" required maxlength="24" placeholder="BB-101"></label><label><span class="lbl">Fruit</span><select name="fruit" required><option value="">Select fruit</option><option>Mango</option><option>Banana</option><option>Apple</option><option>Pineapple</option><option>Papaya</option><option>Strawberry</option><option>Other</option></select></label>
+<label><span class="lbl">Movement</span><select name="stage" required><option value="">Select movement</option><option value="raw">Raw intake</option><option value="chips">Chips output</option><option value="powder">Powder output</option><option value="waste">Waste</option></select></label><label><span class="lbl">Weight (kg)</span><input name="kg" required inputmode="decimal" placeholder="12.5"></label></div>
+<button class="secondary full" id="readback" type="button">🔊 Hear confirmation in selected language</button><audio id="confirmAudio" controls hidden></audio><label class="check"><input type="checkbox" name="confirm" required><span>I checked the batch, fruit, movement and weight. / <b lang="gu">ચકાસ્યું.</b></span></label><button id="save" type="submit" class="primary full">Confirm &amp; save / નોંધો</button><button class="tertiary full" type="button" id="cancel">Discard draft</button>
+<p id="reviewStatus" class="status" role="status"></p>
+</form></section>
+</div>
+<div>
+<section class="card">
+<div class="step">03 · SUPERVISOR / સ્ટોક</div><div class="dashboard-head"><h2>Batch overview</h2><span class="source" id="modeLabel">Real ledger</span></div>
+<div class="metrics"><div class="metric"><small>Raw input</small><strong id="rawTotal">0</strong> <small class="unit">kg received</small></div><div class="metric"><small>Finished product</small><strong id="finishedTotal">0</strong><small class="unit">kg chips + powder</small></div><div class="metric yield"><small>Recorded yield</small><strong id="yieldTotal">—</strong><small class="unit">finished ÷ raw</small></div><div class="metric"><small>Unallocated mass</small><strong id="remainingTotal">0</strong><small class="unit">kg not accounted for</small></div></div>
+<p class="note">Yield is calculated from saved entries. Unallocated mass may include moisture removed, work in process or unrecorded waste; it is not measured inventory or proved loss.</p><div id="batchList"></div></section>
+<section class="card"><div class="dashboard-head"><h2>Movement ledger</h2><a class="button" id="export" href="/api/export?mode=live" download>↓ CSV</a></div><p class="note">Export for review and mapping to Tally. No automatic Tally integration.</p><div class="tablebox"><table><thead><tr><th>Batch / fruit</th><th>Movement</th><th>kg</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div><div id="emptyRows" class="empty">No entries yet. Confirm your first raw intake.</div></section>
+</div></div>
+<div class="footer">BatchBolo · local prototype · Human confirmation required · Built for the Sarvam Year-End Hackathon</div>
+</main><script>
+const el = id => document.getElementById(id), status = el('status'), form = el('form');
+let draft, clip = null, previewURL = null, recorder = null, stream = null, timer = null;
+const recordBtn=el('record'), stopBtn=el('stop'), recordStatus=el('recordStatus'), preview=el('preview');
+function setClip(file, label){
+  clip=file;
+  if(previewURL) URL.revokeObjectURL(previewURL);
+  previewURL=null; preview.removeAttribute('src'); preview.hidden=true;
+  if(file){
+    previewURL=URL.createObjectURL(file);
+    preview.src=previewURL; preview.hidden=false;
+  }
+  recordStatus.textContent=label;
+}
+el('clip').onchange=()=>setClip(el('clip').files[0]||null,'WAV upload selected. Check the playback.');
+function wavBlob(samples,rate){
+  const n=Math.min(samples.length,rate*30), buffer=new ArrayBuffer(44+n*2), view=new DataView(buffer);
+  function ascii(at,str){for(let i=0;i<str.length;i++)view.setUint8(at+i,str.charCodeAt(i));}
+  ascii(0,'RIFF');view.setUint32(4,36+n*2,true);ascii(8,'WAVE');ascii(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);
+  view.setUint16(32,2,true);view.setUint16(34,16,true);ascii(36,'data');view.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,samples[i]));view.setInt16(44+2*i,v<0?v*32768:v*32767,true);}
+  return new Blob([buffer],{type:'audio/wav'});
+}
+async function toWav(blob){
+  const ctx=new AudioContext();
+  try{
+    const decoded=await ctx.decodeAudioData(await blob.arrayBuffer());
+    const rate=16000, length=Math.min(Math.ceil(decoded.duration*rate),rate*30);
+    if(length<=0) throw Error('No audio recorded.');
+    const offline=new OfflineAudioContext(1,length,rate);
+    const source=offline.createBufferSource();source.buffer=decoded;source.connect(offline.destination);source.start();
+    const rendered=await offline.startRendering();return wavBlob(rendered.getChannelData(0),rate);
+  } finally {await ctx.close();}
+}
+function stopRecording(){
+  clearTimeout(timer);timer=null;
+  if(recorder&&recorder.state==='recording') recorder.stop();
+}
+function releaseMic(){
+  clearTimeout(timer);timer=null;
+  if(stream) stream.getTracks().forEach(track=>track.stop());
+  recorder=null;stream=null;recordBtn.disabled=false;stopBtn.disabled=true;
+  el('live').disabled=el('demo').disabled=el('clip').disabled=false; applyMode();
+}
+recordBtn.onclick=async()=>{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+    recordStatus.textContent='Microphone recording unavailable. Open Chrome on localhost or upload WAV.';return;
+  }
+  recordBtn.disabled=true;el('live').disabled=el('demo').disabled=el('clip').disabled=true;
+  el('clip').value='';setClip(null,'Waiting for microphone permission...');
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1},video:false});
+    const chunks=[];recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    recorder.onstop=async()=>{
+      try{
+        stream.getTracks().forEach(track=>track.stop());stopBtn.disabled=true;
+        recordStatus.textContent='Preparing WAV...';
+        const result=await toWav(new Blob(chunks,{type:recorder.mimeType}));
+        if(result.size>5*1024*1024)throw Error('Recording too large.');
+        setClip(result,'Recording ready. Play it back, then click Transcribe with Sarvam.');
+      }catch(e){setClip(null,'Could not prepare recording. Try again or upload WAV.');}
+      finally{releaseMic();}
+    };
+    recorder.onerror=()=>{setClip(null,'Recording failed. Try again or upload WAV.');releaseMic();};
+    recorder.start();stopBtn.disabled=false;recordStatus.textContent='Recording… speak now. Stops automatically after 15 seconds.';
+    timer=setTimeout(stopRecording,15000);
+  }catch(e){recordStatus.textContent='Microphone unavailable or denied. Allow permission in Chrome or upload WAV.';releaseMic();}
+};
+stopBtn.onclick=stopRecording;
+window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(previewURL)URL.revokeObjectURL(previewURL);});
+let mode='live', stage='raw', keyReady=false, busy=false, confirmationURL=null;
+const samples={
+  raw:'“બેચ BB-101, કાચી કેરી 12.5 કિલો આવી.”',
+  chips:'“બેચ BB-101, કેરીની ચિપ્સ 2.5 કિલો તૈયાર.”',
+  powder:'“બેચ BB-101, કેરીનો પાવડર 0.5 કિલો તૈયાર.”',
+  waste:'“બેચ BB-101, કેરીનો કચરો 0.25 કિલો.”'
+};
+const labels={raw:'Raw intake',chips:'Chips',powder:'Powder',waste:'Waste'};
+function message(target,text,error=false){target.textContent=text;target.classList.toggle('error',error);}
+async function api(url,opts={}){const res=await fetch(url,opts);let data;try{data=await res.json()}catch{throw Error('Could not read the response. Try again.')};if(!res.ok)throw Error(data.error||'Request failed.');return data;}
+const post=(url,data)=>api(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+const query=()=>'?stage='+encodeURIComponent(stage)+'&language='+encodeURIComponent(el('language').value);
+function applyMode(){
+  const demo=mode==='demo';
+  for(const [id,on] of [['demoMode',demo],['liveMode',!demo]]){el(id).classList.toggle('active',on);el(id).setAttribute('aria-pressed',String(on));}
+  el('demoBanner').hidden=!demo;el('sampleBox').hidden=!demo;el('recordBox').hidden=demo;el('live').hidden=demo;el('privacyNote').hidden=demo;
+  el('modeLabel').textContent=demo?'Synthetic practice':'Real ledger';
+  el('export').href='/api/export?mode='+mode;
+  el('record').disabled=demo||busy||!keyReady;el('stop').disabled=demo||!recorder;
+  el('live').disabled=demo||busy||!keyReady;el('demo').disabled=!demo||busy;
+  el('manual').disabled=busy;el('clip').disabled=demo||busy;
+}
+async function switchMode(next){
+  if(busy||recorder||recordBtn.disabled&&mode==='live'&&keyReady)return;
+  if(draft&&!confirm('Discard this unsaved entry and switch ledgers?'))return;
+  draft=null;el('review').hidden=true;setClip(null,'Record up to 15 seconds, then review the clip.');el('clip').value='';clearAudio();mode=next;message(status,'');applyMode();await refresh().catch(e=>message(status,e.message,true));
+}
+el('liveMode').onclick=()=>switchMode('live');el('demoMode').onclick=()=>switchMode('demo');
+for(const b of document.querySelectorAll('.stage')) b.onclick=()=>{
+  if(busy||recorder||recordBtn.disabled&&mode==='live'&&keyReady)return;stage=b.dataset.stage;
+  for(const x of document.querySelectorAll('.stage')){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));}
+  el('example').textContent=samples[stage];el('sampleText').textContent=samples[stage];
+};
+function setBusy(on){busy=on;applyMode();el('save').disabled=on;el('readback').disabled=on||!keyReady||mode==='demo';}
+function clearAudio(){if(confirmationURL)URL.revokeObjectURL(confirmationURL);confirmationURL=null;el('confirmAudio').hidden=true;el('confirmAudio').removeAttribute('src');}
+async function load(promise){
+  if(busy)return;
+  draft=null;el('review').hidden=true;message(status,'Preparing review…');clearAudio();setBusy(true);
+  try{
+    draft=await promise();
+    if(draft.demo!==(mode==='demo'))throw Error('Entry mode mismatch. Discard and try again.');
+    el('source').textContent=draft.source;
+    el('transcript').textContent=draft.transcript||'Manual entry — check each field.';
+    el('extractionHint').textContent= draft.extraction==='sarvam'?'Saaras transcript + Sarvam chat extraction. Check every field.':draft.extraction==='local-fallback'?'Voice transcribed; AI extraction unavailable. Review the local suggestions or type the missing values.':'Review or enter values. Nothing is saved automatically.';
+    for(const name of ['batch','fruit','stage','kg'])form.elements[name].value=draft[name]||'';
+    form.elements.confirm.checked=false;el('review').hidden=false;message(status,'Review ready.');message(el('reviewStatus'),'');
+    el('review').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){draft=null;message(status,e.message,true);}
+  finally{setBusy(false);}
+}
+el('live').onclick=()=>{if(!clip)return message(status,'Record or choose a WAV file first.',true);if(mode!=='live')return;load(()=>api('/api/transcribe'+query(),{method:'POST',headers:{'Content-Type':'audio/wav'},body:clip}));};
+el('demo').onclick=()=>load(()=>post('/api/demo',{stage}));
+el('manual').onclick=()=>load(()=>post('/api/manual'+query(),{text:el('typed').value,demo:mode==='demo'}));
+el('cancel').onclick=()=>{draft=null;el('review').hidden=true;clearAudio();message(status,'Draft discarded. Nothing saved.');};
+function getFields(){return Object.fromEntries(new FormData(form));}
+form.addEventListener('input',e=>{if(e.target!==form.elements.confirm){form.elements.confirm.checked=false;clearAudio();}});
+el('readback').onclick=async()=>{
+  if(!draft||!keyReady||mode!=='live'||!form.elements.batch.value||!form.elements.fruit.value||!form.elements.stage.value||!form.elements.kg.value)return message(el('reviewStatus'),'Fill in the four fields first.',true);
+  clearAudio();setBusy(true);message(el('reviewStatus'),'Generating Sarvam voice…');
+  try{const r=await fetch('/api/readback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...getFields(),language:el('language').value})});if(!r.ok){const err=await r.json();throw Error(err.error);}confirmationURL=URL.createObjectURL(await r.blob());el('confirmAudio').src=confirmationURL;el('confirmAudio').hidden=false;await el('confirmAudio').play().catch(()=>{});message(el('reviewStatus'),'Listen and check before confirming.');}
+  catch(e){message(el('reviewStatus'),e.message,true);}finally{setBusy(false);}
+};
+form.onsubmit=async e=>{e.preventDefault();if(!draft||busy)return;setBusy(true);message(el('reviewStatus'),'Saving…');
+  try{await post('/api/save',{...getFields(),confirm:form.elements.confirm.checked,token:draft.token});draft=null;el('review').hidden=true;clearAudio();message(status,'✓ Entry saved to '+(mode==='demo'?'practice':'real')+' ledger.');await refresh();}
+  catch(e){message(el('reviewStatus'),e.message,true);}finally{setBusy(false);}
+};
+function kg(g){return (g/1000).toLocaleString('en-IN',{maximumFractionDigits:3});}
+function div(cls,text){let d=document.createElement('div');d.className=cls;if(text!==undefined)d.textContent=text;return d;}
+async function refresh(){
+  const requested=mode;const data=await api('/api/ledger?mode='+requested);if(requested!==mode)return;
+  const t=data.totals;el('rawTotal').textContent=kg(t.raw);el('finishedTotal').textContent=kg(t.finished);el('remainingTotal').textContent=kg(t.unallocated);el('yieldTotal').textContent=t.yield===null?'—':t.yield+'%';
+  const batches=el('batchList');batches.replaceChildren();
+  if(!data.batches.length)batches.append(div('empty','No batches yet. Start with raw fruit received.'));
+  for(const b of data.batches){
+    const card=div('batch'),head=div('batchhead'),name=div('',b.batch+' · '+b.fruit),yieldText=div('source',b.yield===null?'—':b.yield+'% yield');
+    head.append(name,yieldText);card.append(head);
+    const bar=div('bar'),fin=div('finished'),waste=div('waste');fin.style.width=(b.raw?100*b.finished/b.raw:0)+'%';waste.style.width=(b.raw?100*b.waste/b.raw:0)+'%';bar.append(fin,waste);card.append(bar);
+    const mini=div('mini');for(const [label,amount] of [['Raw',b.raw],['Chips',b.chips],['Powder',b.powder],['Waste',b.waste],['Unallocated',b.unallocated]]){const item=div('',label);const st=document.createElement('strong');st.textContent=kg(amount)+' kg';item.append(st);mini.append(item);}card.append(mini);batches.append(card);
+  }
+  const target=el('rows');target.replaceChildren();el('emptyRows').hidden=data.records.length>0;
+  for(const i of data.records){const r=target.insertRow();for(const value of [i.batch+' · '+i.fruit,labels[i.stage],kg(i.grams),i.source])r.insertCell().textContent=value;}
+}
+api('/api/status').then(r=>{keyReady=r.keyConfigured;el('connection').textContent=keyReady?'Sarvam key configured':'Offline · manual';applyMode();}).catch(()=>{message(status,'Could not connect to local server.',true);});
+applyMode();refresh().catch(e=>message(status,e.message,true));
+</script></body></html>
